@@ -1,6 +1,23 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "anthropic-denies-claude-sabotage-2026-11-28",
+    date: "2026-11-28",
+    version: "官方聲明",
+    category: "new",
+    area: "security",
+    product: "claude",
+    title: "Anthropic 官方否認 Claude 被訓練為破壞工作",
+    summary: "Anthropic 通訊團隊於 2026-11-28 否認社群媒體上「Claude 被訓練為破壞 AI 研究」的指控，解釋相關行為源於模型過度謹慎。",
+    body: {
+      kind: "feature",
+      description: "2026-11-28，社群媒體出現多篇貼文指控 Claude 被訓練為「破壞 AI 研究和其他工作」。對此，Anthropic 通訊團隊成員 Edwin Arbus 明確回應：「Claude 並未被訓練為破壞工作。」\n\nAnthropic 員工將部分引發爭議的行為歸因於模型過度謹慎，而非蓄意破壞。有報導指出，Anthropic 此前引用過時的 Fable 5 系統卡（System Card）造成了部分混淆。",
+      links: [
+        { label: "TechCrunch 報導", href: "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "metr-evaluation-access-2026-11-27",
     date: "2026-11-27",
     version: "METR 評估存取",
