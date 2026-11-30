@@ -1,6 +1,74 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "anthropic-mit-cryptanalysis-claims-2026-11-29",
+    date: "2026-11-29",
+    version: "社群討論",
+    category: "new",
+    area: "security",
+    product: "claude",
+    title: "社群熱議：Anthropic 傳於 MIT 研討會展示密碼分析突破（官方未確認）",
+    summary: "AI 研究者聲稱 Anthropic 在 MIT Lattice Frontier 研討會上展示密碼分析突破，但 Anthropic 尚未官方確認；MIT 教授表示部分傳言「完全錯誤」。",
+    body: {
+      kind: "feature",
+      description: "2026-11-29 前後，AI 研究者 Andrew Curran 在社群媒體上聲稱 Anthropic 於 MIT CSAIL Lattice Frontier 私人研討會中展示了重大理論密碼分析突破，參與者包括 NIST 代表及新成立的 Cryptography Incident Review Group 成員。\n\n**重要說明**\n• Anthropic 截至 2026-11-30 仍未官方確認此突破\n• MIT 密碼學教授 Vinod Vaikuntanathan 表示，部分關於 AI 實驗室破解密碼學的推測「誇大其詞」，部分更是「完全錯誤」\n• Anthropic 軟體工程師 Steve Weis 澄清，相關研究小組並非 Anthropic 官方關聯組織\n\n**背景**\nAnthropic 此前曾公開發表過 HAWK 後量子候選算法及 AES 簡化版的弱點研究，並依標準負責任披露流程通知相關設計者。此次傳言與該已確認研究不同，屬於截然不同的事件。\n\n此討論引發了密碼學界對 AI 輔助密碼分析能力的廣泛關注，建議持續關注 Anthropic 官方公告。",
+      links: [
+        { label: "CyberScoop 報導", href: "https://cyberscoop.com/anthropic-claude-mythos-encryption-flaws-hawk-aes-pqc/", kind: "doc" },
+        { label: "Hacker News 討論", href: "https://news.ycombinator.com/", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "sonnet-4-5-api-retired-2026-11-30",
+    date: "2026-11-30",
+    version: "claude-sonnet-4-5",
+    category: "brk",
+    area: "model",
+    product: "claude",
+    title: "Claude Sonnet 4.5 API 正式退場（今日生效）",
+    summary: "依 2026-10-09 公告時程，Claude Sonnet 4.5（`claude-sonnet-4-5`）API 於 2026-11-30 正式退場，呼叫該模型 ID 將回傳錯誤，建議遷移至 Sonnet 5.5。",
+    body: {
+      kind: "breaking",
+      description: "Claude Sonnet 4.5（`claude-sonnet-4-5-20250929`）已於 2026-11-30 正式從 Anthropic API 退場。自今日起，所有使用該模型 ID 的 API 呼叫將立即回傳錯誤，沒有緩衝期。\n\n**遷移建議**\n• 將模型字串更換為 `claude-sonnet-5-5`\n• Sonnet 5.5 功能是 Sonnet 4.5 的超集，絕大多數情況下無需其他程式碼變更\n• 快取讀取費用為 $0.10/M tokens\n\n**注意事項**\n• Amazon Bedrock 及 Google Vertex AI 等託管端點可能有各自的退場時程，請分別查閱對應文件",
+      migration: {
+        title: "更換模型 ID",
+        text: "將 API 呼叫中的 `claude-sonnet-4-5` 或 `claude-sonnet-4-5-20250929` 改為 `claude-sonnet-5-5`，測試輸出後部署即可。"
+      },
+      diff: {
+        before: ["model: \"claude-sonnet-4-5\""],
+        after: ["model: \"claude-sonnet-5-5\""]
+      },
+      links: [
+        { label: "Model Deprecations 官方文件", href: "https://platform.claude.com/docs/en/resources/model-deprecations", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "opus-4-8-fast-mode-removed-2026-11-30",
+    date: "2026-11-30",
+    version: "claude-opus-4-8",
+    category: "brk",
+    area: "model",
+    product: "claude",
+    title: "Opus 4.8 Fast Mode 正式移除（今日生效）",
+    summary: "依 2026-10-31 公告時程，Opus 4.8 的 Fast Mode 於 2026-11-30 正式移除，呼叫 `speed: \"fast\"` 將回傳錯誤，建議遷移至 Opus 5.5。",
+    body: {
+      kind: "breaking",
+      description: "Claude Opus 4.8 的 Fast Mode 已於 2026-11-30 正式移除。自今日起，對 `claude-opus-4-8` 使用 `speed: \"fast\"` 參數的 API 呼叫將立即回傳錯誤，不再自動降回標準速度。\n\n**遷移建議**\n• 將模型更換為 `claude-opus-5-5` 並保留 `speed: \"fast\"` 參數，以繼續使用 Fast Mode\n• Opus 5.5 提供更強的模型能力，Fast Mode 速度相當\n\n此移除於 Claude Code v2.1.316（2026-10-31）發布時即已公告。",
+      migration: {
+        title: "遷移至 Opus 5.5 Fast Mode",
+        text: "將模型字串從 `claude-opus-4-8` 改為 `claude-opus-5-5`，`speed: \"fast\"` 參數保持不變。"
+      },
+      diff: {
+        before: ["model: \"claude-opus-4-8\"", "speed: \"fast\""],
+        after: ["model: \"claude-opus-5-5\"", "speed: \"fast\""]
+      },
+      links: [
+        { label: "Model Deprecations 官方文件", href: "https://platform.claude.com/docs/en/resources/model-deprecations", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "anthropic-denies-claude-sabotage-2026-11-28",
     date: "2026-11-28",
     version: "官方聲明",
