@@ -1,6 +1,43 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "team-unified-experience-2026-12-01",
+    date: "2026-12-01",
+    version: "Claude Team 統一體驗",
+    category: "enh",
+    area: "platform",
+    product: "claude",
+    title: "Claude Team 計劃統一體驗正式生效",
+    summary: "符合條件的 Team 組織預設於 2026-12-01 切換至統一 chat and tasks 體驗，整合 Cowork 與聊天功能；未選擇退出的組織將自動遷移，舊版介面將於 2027-02-01 關閉。",
+    body: {
+      kind: "feature",
+      description: "2026-12-01 起，Anthropic 將符合條件的 Team 組織預設切換至統一的 Claude 體驗（整合 chat 與 Cowork/tasks），此時程於 2026-11 月底公告。\n\n**主要變更**\n• Team 組織自 2026-12-01 起自動遷移至統一體驗（除非擁有者事先選擇退出）\n• 統一體驗由 Claude 自動判斷回覆類型：快速回覆、工具呼叫、文件產生或長時間任務均由 Claude 決策，使用者無需手動切換模式\n• 舊版分開的 chat 與 Cowork 體驗預計於 2027-02-01 正式關閉\n\n**背景**\nAnthropic 於 2026-09-16 宣布合併 Claude Cowork 與 chat 為單一介面，Pro 與 Max 方案用戶率先體驗，Team 方案自 2026-12-01 起跟進。",
+      links: [
+        { label: "Superpowerdaily 報導", href: "https://superpowerdaily.com/posts/anthropic-sets-december-1-default-switch-to-combined-claude-chat-and-tasks-for-team-plans", kind: "doc" },
+        { label: "Fortune 原始報導", href: "https://fortune.com/2026/09/16/anthropic-merges-its-claude-chat-and-agentic-cowork-products-into-a-single-ai-assistant-as-part-of-a-push-to-build-an-ai-superapp/", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "anthropic-post-quantum-research-published-2026-11-30",
+    date: "2026-11-30",
+    version: "後量子密碼學研究",
+    category: "new",
+    area: "security",
+    product: "claude",
+    title: "Anthropic 官方發布後量子格密碼學研究：Claude 協助發現理論量子加速",
+    summary: "Anthropic 於 2026-11-30 公開 4 篇格密碼學論文，Claude AI 協助發現量子算法在 ML-KEM / ML-DSA 底層格數學上的理論加速，但 Anthropic 明確表示對現有部署系統無實際安全威脅。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-11-30 正式公開 4 篇理論密碼學論文，核心論文《Galactic quasi-polynomial quantum algorithms for integral and module lattices》長達 283 頁，由 Anthropic 內部研究版 Claude 協助發現。\n\n**核心發現**\n• Claude 協助發現一種量子算法，在某些結構化格問題上漸近優於現有方法\n• 此算法針對 NIST 標準 ML-KEM（密鑰封裝）和 ML-DSA（數位簽章）底層的格數學\n\n**實際影響評估**\n• Anthropic 明確聲明：該加速僅出現在遠超實際部署參數的規模下\n• Anthropic 未發現對廣泛部署之 ML-KEM 或 ML-DSA 有任何實際攻擊路徑\n• Cryptography Incident Review Group（CIRG）報告：無對現有主流格系統的古典攻擊改進，也無對非結構化格的量子攻擊\n• 專家形容此量子攻擊需「銀河級」計算資源方可實現\n\n**建議行動**\n• 繼續推進後量子密碼學遷移\n• 優先選用支援的最高安全等級參數\n• 建立可快速替換加密方案的系統架構",
+      links: [
+        { label: "CryptoBriefing 報導", href: "https://cryptobriefing.com/anthropic-lattice-cryptography-quantum/", kind: "doc" },
+        { label: "CoinDesk 報導", href: "https://www.coindesk.com/tech/2026/11/30/anthropic-s-claude-discovers-major-cryptography-breakthrough-but-researchers-say-bitcoin-and-ethereum-are-safe", kind: "doc" },
+        { label: "AI Weekly 報導", href: "https://aiweekly.co/alerts/anthropics-quantum-lattice-attack-lands-but-at-galactic-scale", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "anthropic-mit-cryptanalysis-claims-2026-11-29",
     date: "2026-11-29",
     version: "社群討論",
