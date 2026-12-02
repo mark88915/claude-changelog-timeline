@@ -1,6 +1,62 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "anthropic-frontier-model-delay-2026-12-01",
+    date: "2026-12-01",
+    version: "官方公告",
+    category: "new",
+    area: "model",
+    product: "claude",
+    title: "Anthropic 推遲下一代前沿模型預訓練並宣布 14 天等候新政策",
+    summary: "Anthropic 宣布將下一代前沿模型的預訓練推遲至少 6 週（延至 2026 年 1 月），並宣布新政策：每個新訓練的前沿模型在正式投入使用前將等候 14 天，以強化安全防護。",
+    body: {
+      kind: "feature",
+      description: "2026-12-01，Anthropic CEO Dario Amodei 宣布多項重要安全措施：\n\n**預訓練延遲**\n• 下一代前沿模型的預訓練原定於 2026 年 11 月開始，現推遲至 2027 年 1 月，延遲至少 6 週\n• Amodei 表示延遲目的是為了改善安全防護措施（safety guardrails）\n• 此舉使 Anthropic 效仿近期同樣有所延遲的競爭對手 OpenAI\n\n**14 天等候新政策（實驗性）**\n• 作為實驗，每個新訓練的前沿模型在正式投入用於訓練未來模型的研究前，將等候 14 天\n• 安全與對齊研究工作不受此限制\n• 此規則旨在確保模型在廣泛使用前有足夠時間進行安全評估\n\n**政策倡議**\n• Amodei 同時呼籲美國政府應被授予權力，以在必要時暫時停止先進 AI 系統的開發\n\n**市場反應**\n• 消息公佈後 Anthropic 股價上漲逾 10%，在前一週下跌後回升\n• 此前 Anthropic 已以史上最大規模 IPO 公開上市",
+      links: [
+        { label: "TechXplore 報導", href: "https://techxplore.com/news/2026-12-anthropic-delays-latest-ai-safety.html", kind: "doc" },
+        { label: "DEV.to AI Daily Digest 2026-12-01", href: "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-1-2026-anthropic-hits-the-brakes-openai-proposes-a-superintelligence-3oj4", kind: "doc" },
+        { label: "Insurance Journal 報導", href: "https://www.insurancejournal.com/news/national/2026/12/01/893999.htm", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-managed-agents-bedrock-preview-2026-12-01",
+    date: "2026-12-01",
+    version: "Claude Managed Agents on Bedrock",
+    category: "new",
+    area: "platform",
+    product: "claude",
+    title: "Claude Managed Agents 在 Amazon Bedrock 進入預覽版，支援 14 個 AWS 區域",
+    summary: "Claude Managed Agents 於 2026-12-01 在 Amazon Bedrock 進入預覽版，支援 14 個 AWS 區域，不另收費；AWS 負責運營服務，工具與程式碼在客戶自己的帳戶中運行。",
+    body: {
+      kind: "feature",
+      description: "2026-12-01，Anthropic 宣布 Claude Managed Agents 在 Amazon Bedrock 進入預覽（Preview）階段。\n\n**主要特性**\n• 支援 14 個 AWS 區域，包括 us-east-1、us-west-2 及多個歐洲與亞太地區\n• AWS 負責操作服務並計費，AWS IAM 管理存取控制\n• 工具與程式碼在客戶自己的 AWS 帳戶中運行，每個工作階段一個容器\n• 內建工具可在 Amazon Bedrock AgentCore Runtime 上執行\n\n**定價**\n• Claude Managed Agents 本身不另收費\n• 客戶只需支付模型使用費及 AWS 資源費用\n\n**限制**\n• 由於保留狀態，不符合 Zero Data Retention（ZDR）資格\n• HIPAA Business Associate Agreement（BAA）不適用\n\n**背景**\n• 此次 Bedrock 預覽版承接自 2026-11-12 發布的自托管 Claude Managed Agents\n• AWS 與 Anthropic 同步宣布支援企業本地部署（On-Premises），滿足資料主權需求",
+      links: [
+        { label: "Unite.AI 報導", href: "https://www.unite.ai/anthropic-launches-claude-managed-agents-beta-on-amazon-bedrock/", kind: "doc" },
+        { label: "MLQ.ai 報導", href: "https://mlq.ai/news/claude-managed-agents-comes-to-amazon-bedrock-in-preview-at-no-extra-charge/", kind: "doc" },
+        { label: "AWS Bedrock 文件", href: "https://aws.amazon.com/bedrock/anthropic/", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-333-2026-11-30",
+    date: "2026-11-30",
+    version: "v2.1.333",
+    category: "enh",
+    area: "slash-command",
+    product: "claude-code",
+    title: "Claude Code v2.1.333：/code-review 讀取 REVIEW.md、工作流程可停止單一代理、Mod API 擴充",
+    summary: "Claude Code v2.1.333 於 2026-11-30 發布：/code-review 新增讀取根目錄 REVIEW.md、工作流程支援單獨停止指定代理、429 回應新增 spend_limit_reached 錯誤碼、Mod API 新增串流助手與工具特性，並包含多項 bug 修復。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.333 於 2026-11-30 發布，以下為主要更新：\n\n**新功能**\n• `/code-review` 本地審查時新增讀取倉庫預設分支根目錄的 `REVIEW.md` 作為審查標準\n• 工作流程（Workflow）支援停止單一代理，同時其他代理繼續執行\n• HTTP 429（達到支出上限）回應新增 `error_code: \"spend_limit_reached\"` 欄位\n\n**Mod API 擴充**\n• Mod 新增 HTTP 回應與模型輸出的串流助手（streaming helpers）\n• 新增工具特性（tool traits）與 `dispose()` 於註冊物件上\n• `/plugin` 新增「內建（Built-in）」分頁\n• `claude plugin validate` 新增 `Runs` 清單\n• 新增 `CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP` 環境變數\n\n**修復**\n• 多項遠端控制、記憶體使用、Windows 及雲端工作階段的 bug 修復",
+      links: [
+        { label: "GitHub Releases v2.1.333", href: "https://github.com/anthropics/claude-code/releases/tag/v2.1.333", kind: "gh" },
+        { label: "Releasebot Claude Code 更新", href: "https://releasebot.io/updates/anthropic/claude-code", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "team-unified-experience-2026-12-01",
     date: "2026-12-01",
     version: "Claude Team 統一體驗",
