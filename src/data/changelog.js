@@ -1,6 +1,62 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "aws-claude-on-premises-reinvent-2026-12-02",
+    date: "2026-12-02",
+    version: "AWS AI Factories 本地部署",
+    category: "new",
+    area: "platform",
+    product: "claude",
+    title: "AWS 與 Anthropic 宣布首度支援 Claude 本地資料中心部署",
+    summary: "AWS 與 Anthropic 於 AWS re:Invent 2026 宣布，企業客戶可透過 AWS AI Factories 與 Amazon Bedrock 在自己的資料中心運行 Claude，這是 Claude 首次支援完整本地部署，使用 Nitro v7 確保提示詞與輸出對 AWS 和 Anthropic 均不可見。",
+    body: {
+      kind: "feature",
+      description: "2026-12-02，AWS 與 Anthropic 在 AWS re:Invent 2026 聯合宣布企業客戶可在自己的資料中心部署 Claude，這是 Claude 首次支援完整本地部署。\n\n**主要特性**\n• 透過 AWS AI Factories 與 Amazon Bedrock 交付，AWS 負責提供並管理所有硬體設施\n• 客戶提供資料中心空間與電力（需 5-10 MW），AWS 負責其餘一切\n• 支援 Claude Opus、Sonnet、Haiku；Claude Fable 僅限特定地理區域\n\n**安全與隱私**\n• 採用 Nitro v7 技術，提示詞、輸出及上傳檔案對 AWS 和 Anthropic 均不可見\n• 適用於有資料主權要求或法規遵循需求的企業客戶\n\n**另公告**\n• Claude Managed Agents for Amazon Bedrock 同步進入預覽，讓企業在自己的 AWS 基礎設施中運行由 Claude 驅動的 Agent",
+      links: [
+        { label: "TechCrunch 報導", href: "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/", kind: "doc" },
+        { label: "The New Stack 報導", href: "https://thenewstack.io/claude-aws-on-prem/", kind: "doc" },
+        { label: "Anthropic re:Invent 活動頁", href: "https://www.anthropic.com/events/anthropic-at-aws-re-invent-2026", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-apple-watch-2026-12-01",
+    date: "2026-12-01",
+    version: "Claude for Apple Watch",
+    category: "new",
+    area: "desktop",
+    product: "claude",
+    title: "Claude 推出 Apple Watch App：語音模式、全方案免費使用",
+    summary: "Anthropic 於 2026-12-01 發布 Claude Apple Watch App，支援語音對話模式、模型切換、查看歷史對話，全方案（含免費）均可使用，需 watchOS 26 或更高版本。",
+    body: {
+      kind: "feature",
+      description: "2026-12-01，Anthropic 透過 iPhone App 更新推出 Claude Apple Watch App。\n\n**主要功能**\n• 語音優先介面，支援即時語音對話\n• 可在 Apple Watch 上直接切換 Claude 模型\n• 可查看先前的對話記錄\n• 支援錶面複雜功能（Watch Face Complication）\n\n**使用條件**\n• 需 watchOS 26 或更高版本與最新 iPhone App\n• 在 Wi-Fi 或行動網路下可不依賴 iPhone 獨立使用\n• 約每兩週需透過 iPhone 重新整理登入狀態\n\n**方案支援**\n• 全方案均可使用，包含免費方案",
+      links: [
+        { label: "MacRumors 報導", href: "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/", kind: "doc" },
+        { label: "9to5Mac 報導", href: "https://9to5mac.com/2026/12/01/anthropic-just-released-the-first-claude-app-for-apple-watch/", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-334-2026-12-01",
+    date: "2026-12-01",
+    version: "v2.1.334",
+    category: "enh",
+    area: "performance",
+    product: "claude-code",
+    title: "Claude Code v2.1.334：自動壓縮調至 400K、模型選擇器加入搜尋、多項 bug 修復",
+    summary: "Claude Code v2.1.334 於 2026-12-01 發布：1M 上下文模型的自動壓縮閾值降至約 400K tokens、/model 選擇器新增搜尋框（超過 25 個模型時）、gateway --check 驗證模式、Windows Arm 支援 /desktop，以及修復 worktree 與 Code Mode 子代理等多項 bug。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.334 於 2026-12-01 發布，以下為主要更新（共 30 個旗標變更、283 個 CLI 變更）：\n\n**新功能**\n• `/model` 選擇器：超過 25 個模型時顯示搜尋框，可依名稱與模型 ID 篩選\n• `claude gateway --check`：驗證 Gateway 設定檔而不實際啟動\n• Windows Arm 新增 `/desktop` 指令與 `claude --desktop` 選項\n• `/config` 新增 Auto-compact 視窗列，可用 `/autocompact` 查看與調整\n\n**效能調整**\n• 1M 上下文模型的自動壓縮（Auto-compact）預設閾值降至約 400K tokens\n• 此調整也適用於 `-p` 和 SDK 工作階段\n\n**功能增強**\n• `/code-review` 本地審查現可讀取位於異動檔案上層資料夾中的 REVIEW.md\n\n**Bug 修復**\n• 修復 worktree 可能在錯誤分支啟動或於 resume 時遺失未推送 commit 的問題\n• 修復 Code Mode 子代理約 10 分鐘後卡住的問題\n• 修復不支援 thinking 設定的模型上的請求失敗問題（現在會自動重試）\n• Remote session GitHub 專案讀取現在會等待分類器判定結果\n\n**另外提醒**\n• Claude Design 獨立版將於 2026-12-14 關閉",
+      links: [
+        { label: "Claude Code 官方 Changelog", href: "https://code.claude.com/docs/en/changelog", kind: "doc" },
+        { label: "GitHub Releases v2.1.334", href: "https://github.com/anthropics/claude-code/releases/tag/v2.1.334", kind: "gh" },
+        { label: "DEV.to 功能摘要", href: "https://dev.classmethod.jp/en/articles/20261202-cc-updates-v2-1-334/", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "anthropic-frontier-model-delay-2026-12-01",
     date: "2026-12-01",
     version: "官方公告",
