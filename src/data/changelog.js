@@ -1,6 +1,43 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "big-tech-post-quantum-joint-statement-2026-12-03",
+    date: "2026-12-03",
+    version: "官方公告",
+    category: "new",
+    area: "security",
+    product: "claude",
+    title: "Anthropic 聯合七大科技公司發表後量子密碼學遷移聯合聲明",
+    summary: "2026-12-03，Anthropic 與 Amazon、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 共同發表聯合聲明，強力支持美國政府推動後量子密碼學遷移，呼籲各組織盡快採用 NIST ML-KEM、ML-DSA 後量子標準。",
+    body: {
+      kind: "feature",
+      description: "2026-12-03，Anthropic 與 Amazon、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 共同在 X 發表聯合聲明。\n\n**聲明內容**\n• 強力支持美國政府呼籲組織遷移至 NIST 後量子密碼學算法的指引\n• 呼籲各組織「盡快」遷移至後量子標準\n• 支持 NIST ML-KEM（密鑰封裝）與 ML-DSA（數位簽章）標準\n\n**背景**\n• 此聲明緊隨 Anthropic 在 2026-11-30 公開理論性格密碼學研究論文之後\n• Anthropic 的研究發現一種量子算法，理論上可攻擊 ML-KEM 和 ML-DSA 底層格數學，但需「銀河級」計算資源\n• 聲明強調現有後量子標準仍是當前最強加密形式之一，遷移工作應繼續推進",
+      links: [
+        { label: "@AnthropicAI 聯合聲明", href: "https://x.com/AnthropicAI/status/2128328091781226844", kind: "doc" },
+        { label: "Digital Trends 報導", href: "https://digitaltrends.com/computing/your-passwords-and-private-chats-are-why-the-us-wants-post-quantum-encryption-sooner", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-335-2026-12-03",
+    date: "2026-12-03",
+    version: "v2.1.335",
+    category: "enh",
+    area: "mcp",
+    product: "claude-code",
+    title: "Claude Code v2.1.335：遠端 MCP 新增 --web 指令、Tab 補全、中斷鉤子、Linux 桌面支援",
+    summary: "Claude Code v2.1.335 於 2026-12-03 發布：新增 `claude mcp add --web` 從終端機新增遠端 MCP 伺服器；Tab 自動補全支援 /model 等指令；新增 Interrupt hook；/claude-api harness-audit 偵測老舊代理框架；Linux 桌面支援；MCP OAuth Token 改為半期限使用；企業管理員可管控本地 MCP 伺服器；76 項 bug 修復。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.335 於 2026-12-03 發布，以下為主要更新：\n\n**新功能**\n• `claude mcp add --web`：付費方案用戶可從終端機將遠端 MCP 伺服器新增為 claude.ai 連接器\n• Tab 自動補全：支援 `/model`、`/effort`、`/mcp`、`/advisor`、`/tui`、`/color` 等指令的引數補全\n• 中斷鉤子（Interrupt hook）：新增當 turn 被中斷時觸發的鉤子事件，可辨識是人工、其他 session 或系統中斷\n• `/claude-api harness-audit`：掃描針對舊模型撰寫的代理框架程式碼（迴圈限制、子代理、context 管理、注入提醒、session-start 程式碼），並提出 diff 修正建議\n• Linux 桌面：`/desktop` 與 `claude --desktop` 正式支援 Linux 桌面環境\n\n**效能調整**\n• MCP OAuth Token 改為使用至半存活期（原為每次請求前刷新），減少不必要的 token 刷新次數\n\n**企業管理**\n• 企業管理員透過 Enterprise Admin Console 關閉「允許本地 MCP 伺服器」後，本地 MCP 伺服器將自動停止，除非管理員白名單允許\n\n**Bug 修復**\n• 共修復 76 項問題，涵蓋 VS Code、外掛、macOS 電腦使用等多個領域",
+      links: [
+        { label: "Claude Code 官方 Changelog", href: "https://code.claude.com/docs/en/changelog", kind: "doc" },
+        { label: "DEV Community 功能摘要", href: "https://dev.to/madebybrain/claude-code-21335-interrupt-hook-mcp-tokens-org-mcp-policy-47me", kind: "doc" },
+        { label: "Classmethod 詳細說明", href: "https://dev.classmethod.jp/en/articles/20261203-cc-updates-v2-1-335/", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "aws-claude-on-premises-reinvent-2026-12-02",
     date: "2026-12-02",
     version: "AWS AI Factories 本地部署",
