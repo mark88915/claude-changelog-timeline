@@ -1,6 +1,60 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-projects-new-version-beta-2026-12-05",
+    date: "2026-12-05",
+    version: "Projects 新版 Beta",
+    category: "new",
+    area: "platform",
+    product: "claude",
+    title: "Projects 新版本進入 Beta：Team 和 Enterprise 可用，12/9 預設啟用",
+    summary: "Projects 新版本進入 Beta，開放 Team 和 Enterprise 方案；符合資格的 Team 組織將於 2026-12-09 預設啟用，組織擁有者可在此之前選擇繼續停用。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 宣布 Projects 新版本進入 Beta，主要更新如下：\n\n**方案支援**\n• 開放 Team 和 Enterprise 方案用戶使用\n\n**自動啟用計劃**\n• 符合資格的 Team 組織將於 2026-12-09 開始預設啟用新版 Projects\n• 組織擁有者可在 2026-12-09 之前選擇「繼續停用」以維持舊版\n\n**使用情境**\n• 新版 Projects 帶來改善的協作功能，適合需要在組織內共用 Claude 工作空間的團隊",
+      links: [
+        { label: "Claude 官方 Release Notes", href: "https://docs.anthropic.com/en/release-notes/claude-apps", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-web-sidebar-redesign-beta-2026-12-04",
+    date: "2026-12-04",
+    version: "Web UI Beta 更新",
+    category: "enh",
+    area: "desktop",
+    product: "claude",
+    title: "claude.ai 與桌面版推出新側邊欄設計 Beta：Library 整合成品與舊對話",
+    summary: "Anthropic 於 2026-12-04 推出 claude.ai 與桌面版新側邊欄設計 Beta：釘選項目置頂、排程任務獨立釘選、最近記錄僅顯示當天或最近三則、新 Library 整合成品與完整歷史對話。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 推出 claude.ai 網頁版及桌面應用的全新側邊欄設計 Beta，主要變更如下：\n\n**側邊欄改版**\n• 釘選項目顯示於頂部，排程任務（Scheduled tasks）新增獨立釘選項目\n• 最近記錄（Recents）僅顯示當天記錄或最近三則對話\n• 點擊「顯示全部」開啟新的 Library，包含成品（Artifacts）與所有歷史對話\n\n**啟用方式**\n• 採 Beta 選用制：介面顯示「Welcome to the new look」，提供「Try it out」與「Revert to old experience」兩個選項\n• 適用於瀏覽器版與桌面應用程式（macOS / Windows）\n\n**背景**\n• 此次更新緊隨 Claude 行動 App 的底部導覽列改版（Chat、Projects、Code、Artifacts）之後",
+      links: [
+        { label: "Crypto Briefing 報導", href: "https://cryptobriefing.com/anthropic-claude-beta-sidebar-redesign/", kind: "doc" },
+        { label: "Daily AI Brief 報導", href: "https://dailyaibrief.com/news/anthropic-claude-web-new-look-beta-iyyQdRsl", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-336-2026-12-04",
+    date: "2026-12-04",
+    version: "v2.1.336",
+    category: "enh",
+    area: "performance",
+    product: "claude-code",
+    title: "Claude Code v2.1.336：企業 Managed Settings 推送 hooks、Desktop 可點擊檔名、182 項變更",
+    summary: "Claude Code v2.1.336 發布（約 182 項變更）：企業管理員可透過 Managed Settings 推送 hooks 與狀態列至使用者、Desktop 終端機支援可點擊檔名與帶標籤連結、修復 DST 時程計劃一小時偏移問題、多項 freeze 與記憶體使用修復。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.336 發布，以下為主要更新（共約 182 項變更）：\n\n**企業管理**\n• 企業管理員可透過 Anthropic Enterprise Admin Console 的 Managed Settings，將 hooks 與狀態列推送到使用者\n• 在 Anthropic Enterprise Admin Console 管理的組織中，新增對 Amazon Bedrock、Mantle、Google Cloud Agent Platform 和 Microsoft Foundry 連線的 Base URL 支援\n\n**桌面終端機**\n• macOS 和 Linux 上的 Claude Code Desktop 終端機新增可點擊的檔案名稱與帶標籤的連結\n\n**時程修復**\n• 修正透過 `/schedule` 在日光節約時間切換期間建立新雲端任務時，時程會偏移一小時的問題\n\n**Bug 修復**\n• 修復背景 session 重啟後可能重複執行工作的問題\n• 修復編輯或覆寫大型檔案（數千行以上）時 session 完全凍結的問題\n• VS Code 整合收到大量修復\n• 修復慢速連線下 Remote Control 的問題\n\n**注意**\n• 穩定版頻道至 2026-12-04 仍維持在 v2.1.332",
+      links: [
+        { label: "Claude Code 官方 Changelog", href: "https://code.claude.com/docs/en/changelog", kind: "doc" },
+        { label: "GitHub Releases v2.1.336", href: "https://github.com/anthropics/claude-code/releases/tag/v2.1.336", kind: "gh" },
+        { label: "claudeupdates.dev v2.1.336", href: "https://www.claudeupdates.dev/version/2.1.336", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "big-tech-post-quantum-joint-statement-2026-12-03",
     date: "2026-12-03",
     version: "官方公告",
