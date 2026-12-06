@@ -18,6 +18,25 @@ export const CHANGELOG = [
     }
   },
   {
+    id: "anthropic-openai-joint-cryptography-statement-2026-12-05",
+    date: "2026-12-05",
+    version: "官方公告",
+    category: "new",
+    area: "security",
+    product: "claude",
+    title: "Anthropic 與 OpenAI 聯合聲明：AI 發現後量子加密標準弱點，已向政府披露",
+    summary: "Anthropic 與 OpenAI 於 2026-12-05 聯合聲明，雙方在測試未發布模型時各自發現部分後量子加密標準的弱點，並自願向美國政府披露；現有 NIST 後量子標準仍然安全，兩家公司加速遷移計劃至 2027 年上半年。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 與 OpenAI 於 2026-12-05 發表聯合聲明。\n\n**聲明內容**\n• 兩家公司研究人員在測試未發布模型時，分別獨立發現部分後量子加密標準中的弱點\n• 雙方已自願向美國政府披露相關發現，政府隨後在 2026-12-02 NSA 公告中引用此發現，呼籲加速後量子密碼學遷移\n\n**技術細節**\n• Claude Mythos Preview 發現 NIST 審查中的 HAWK 數位簽章方案存在數學弱點\n• NIST 現有已通過的後量子標準（ML-KEM、ML-DSA 等）不受影響\n• AES 等目前廣泛使用的加密標準亦不受影響\n\n**應對措施**\n• 兩家公司加速自身系統遷移計劃，目標 2027 年上半年完成，關鍵系統提前遷移\n• 聲明強調現有 NIST 後量子標準仍是當前最強加密形式，各組織應繼續推進遷移工作\n\n**背景**\n• 此聲明緊隨 Anthropic 於 2026-11-30 公開的格密碼學研究論文，以及 2026-12-03 七大科技公司聯合支持後量子遷移聲明之後",
+      links: [
+        { label: "Anthropic 官方聲明", href: "https://www.anthropic.com/news/joint-statement-cryptography", kind: "doc" },
+        { label: "CyberNews 報導", href: "https://cybernews.com/ai-news/anthropic-lattice-cryptography/", kind: "doc" },
+        { label: "iClarified 報導", href: "https://iclarified.com/104121/openai-and-anthropic-say-ai-tests-uncovered-weaknesses-in-internet-cryptography", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-web-sidebar-redesign-beta-2026-12-04",
     date: "2026-12-04",
     version: "Web UI Beta 更新",
