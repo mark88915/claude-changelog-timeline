@@ -1,6 +1,25 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-code-v2-1-337-2026-12-05",
+    date: "2026-12-05",
+    version: "v2.1.337",
+    category: "enh",
+    area: "slash-command",
+    product: "claude-code",
+    title: "Claude Code v2.1.337：終端機 /plugin install 支援 git 地址、Skills 可背景執行、無頭模式失敗改為顯式退出",
+    summary: "Claude Code v2.1.337 發布（30 個旗標變更、120 個 CLI 變更）：終端機 /plugin install 支援 git@、https://、owner/repo 格式一步安裝外掛；Skills 可在桌面版、雲端、遠端控制中背景執行；無頭模式（headless -p/SDK）當自動模式無法驗證動作時現在以 exit 1 退出；修復 /code-review 靜默跳過 REVIEW.md 規則及排程任務重複觸發等問題。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.337 發布，以下為主要更新（30 個旗標變更、120 個 CLI 變更）：\n\n**外掛管理**\n• 終端機新增 `/plugin install <git 地址>`：支援 git@、https:// 或 owner/repo 格式，直接安裝並啟用外掛，不需要外掛市場上架\n• 外掛介面新增 overflowY scroll 支援、取消綁定和弦、Progress 旋轉動畫、Markdown 可點擊路徑等功能\n\n**Skills 背景執行**\n• Skills 現可在 Desktop、雲端、Remote Control 中背景執行，不再阻塞前景操作\n• 有「在背景執行」選項（第三方 provider 除外）\n• Skills 可在 frontmatter 設定 `background: false` 選擇退出\n\n**無頭模式行為變更（重要）**\n• `claude -p` 和 SDK 執行時，若自動模式無法驗證動作，現在會以 exit 1 退出並回傳 `is_error: true`\n• 可設定 `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` 環境變數還原舊行為\n• 建議使用無頭流水線的團隊在升級前測試腳本\n\n**Bug 修復**\n• 修復 `/code-review` 靜默跳過部分 REVIEW.md 規則的問題\n• 修復排程任務和 `/loop` 在 session fork 後可能重複觸發的問題",
+      links: [
+        { label: "Claude Code Changelog on X (v2.1.337)", href: "https://x.com/ClaudeCodeLog/status/2128938020690645469", kind: "doc" },
+        { label: "DEV.to 功能摘要", href: "https://dev.to/raxxostudios/claude-code-21337-auto-mode-now-exits-loud-not-quiet-3fm2", kind: "doc" },
+        { label: "GitHub Releases", href: "https://github.com/anthropics/claude-code/releases", kind: "gh" }
+      ]
+    }
+  },
+  {
     id: "claude-projects-new-version-beta-2026-12-05",
     date: "2026-12-05",
     version: "Projects 新版 Beta",
