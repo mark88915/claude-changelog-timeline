@@ -1,6 +1,49 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-sonnet-4-6-model-selector-removal-2026-12-08",
+    date: "2026-12-08",
+    version: "模型變更",
+    category: "brk",
+    area: "model",
+    product: "claude",
+    title: "Claude Sonnet 4.6 從模型選擇器移除：Free/Pro/Max/Ultra 自 12/8 生效，Claude Code 至 12/17",
+    summary: "Claude Sonnet 4.6 自 2026-12-08 起從 Free、Pro、Max、Ultra 方案的模型選擇器移除，現有對話將逐步切換至 Sonnet 5.5；Claude Code 用戶有延長至 12/17 的過渡期。",
+    body: {
+      kind: "breaking",
+      description: "Anthropic 宣布 Claude Sonnet 4.6 自 2026-12-08 起從模型選擇器移除，細節如下：\n\n**影響範圍**\n• Free、Pro、Max、Ultra 方案的聊天介面：自 12/8 起無法從模型選擇器選用 Sonnet 4.6\n• 現有使用 Sonnet 4.6 的對話、任務及排程任務將逐步切換至 Sonnet 5.5 或預設模型\n• 部分對話不會自動切換，需手動選擇新模型\n\n**Claude Code 過渡期**\n• Claude Code（Pro、Max、Ultra 方案）可繼續在 `/model` 清單中選用 Sonnet 4.6，直至 12/17\n• 自 2026-12-17 起，Sonnet 4.6 將從 Claude Code 模型清單完全移除\n\n**建議行動**\n• 在 12/8 前手動切換對話至 Claude Sonnet 5.5\n• Claude Code 用戶使用 `/model` 指令切換至 Sonnet 5.5\n• 資料不會被刪除，僅移除模型選擇選項",
+      migration: {
+        title: "切換至 Claude Sonnet 5.5",
+        text: "在聊天介面的模型選擇器中選擇 Claude Sonnet 5.5；Claude Code 用戶執行 /model 並選擇 Sonnet 5.5。"
+      },
+      links: [
+        { label: "官方說明文章", href: "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list", kind: "doc" },
+        { label: "Claude Changelog", href: "https://claude.com/changelog/claude-sonnet-4-6-leaves-the-model-selector", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-major-outage-2026-12-07",
+    date: "2026-12-07",
+    version: "服務事件",
+    category: "bug",
+    area: "platform",
+    product: "claude",
+    title: "Claude 服務重大故障：API、claude.ai、Claude Code 中斷約 53 分鐘",
+    summary: "2026-12-07 07:16–08:09 UTC，Claude.ai、Claude API、Claude Code 及 Cowork 發生重大服務中斷，Anthropic 確認故障原因，主要模型約 53 分鐘後恢復正常。",
+    body: {
+      kind: "bug",
+      description: "2026-12-07（UTC 時間）發生重大服務中斷，詳情如下：\n\n**影響範圍**\n• Claude.ai、Claude API、Claude Code、Claude Cowork 均受影響\n• 中斷時間：07:16–08:09 UTC（約 53 分鐘）\n\n**事件經過**\n• Anthropic 確認已識別錯誤原因\n• 主要模型陸續恢復正常\n• 部分模型恢復時間可能略有差異\n\n**市場影響**\n• Anthropic 股票（NASDAQ:ANT）當日下跌 7.46%",
+      problem: "Claude.ai、API、Claude Code 及 Cowork 大規模中斷，用戶無法正常使用服務",
+      fix: "Anthropic 確認故障原因，主要模型於 08:09 UTC 恢復正常",
+      links: [
+        { label: "TokenPost 報導", href: "https://tokenpost.com/news/technology/70276", kind: "doc" },
+        { label: "AI Chat Daily 報導", href: "https://www.aichatdaily.com/ai-news/anthropic-resolves-53-minute-claude-outage-hit-api-claude", kind: "doc" },
+        { label: "ibtimes.com.au 報導", href: "https://ibtimes.com.au/anthropic-claude-services-major-outage-1879944", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-code-v2-1-337-2026-12-05",
     date: "2026-12-05",
     version: "v2.1.337",
