@@ -1,6 +1,25 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "anthropic-usage-policy-cryptography-ban-2026-12-08",
+    date: "2026-12-08",
+    version: "使用政策更新",
+    category: "new",
+    area: "security",
+    product: "claude",
+    title: "Anthropic 更新使用政策：禁止用 Claude 研究破解廣泛使用的加密技術",
+    summary: "Anthropic 於 2026-12-08 更新使用政策，禁止所有用戶（含 Cyber Verification Program 成員）使用 Claude Fable 5.2、Opus 5.5、Mythos 5.2 開發破解廣泛使用加密技術的新方法；允許維護性修復和遷移至既有最佳實踐。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-08 更新使用政策，禁止用戶使用 Claude 研究破解加密技術，詳細內容如下：\n\n**禁止範圍**\n• 開發新的或改良的破解廣泛使用加密技術的方法\n• 解決加密技術底層依賴的數學問題\n• 適用所有用戶，包括 Cyber Verification Program（CVP）成員\n• 適用模型：Claude Fable 5.2、Opus 5.5、Mythos 5.2\n\n**允許範圍**\n• 修復過時的密碼套件\n• 依據現有最佳實踐更新程式碼\n• 防禦性安全維護\n\n**背景**\n• 此政策更新緊隨 2026-12-05 Anthropic 與 OpenAI 聯合聲明（發現部分後量子加密標準弱點）之後\n• Anthropic 表示目標是讓 Claude 盡可能難以被濫用，同時將越來越強大的 AI 交給防禦者使用",
+      links: [
+        { label: "TechCrunch 報導", href: "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/", kind: "doc" },
+        { label: "CNBC 報導", href: "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html", kind: "doc" },
+        { label: "Anthropic 使用政策更新公告", href: "https://www.anthropic.com/news/2026-usage-policy-update", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-sonnet-4-6-model-selector-removal-2026-12-08",
     date: "2026-12-08",
     version: "模型變更",
@@ -19,6 +38,24 @@ export const CHANGELOG = [
       links: [
         { label: "官方說明文章", href: "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list", kind: "doc" },
         { label: "Claude Changelog", href: "https://claude.com/changelog/claude-sonnet-4-6-leaves-the-model-selector", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-339-2026-12-07",
+    date: "2026-12-07",
+    version: "v2.1.339",
+    category: "enh",
+    area: "desktop",
+    product: "claude-code",
+    title: "Claude Code v2.1.339：AOT 預編譯二進位、Code Mode 支援 Remote Control 與 /fork、Haiku 5.5 登陸 Bedrock/Vertex/Foundry",
+    summary: "Claude Code v2.1.339 發布（2026-12-07 21:23 UTC）：二進位改為 AOT 預先編譯、Code Mode 新增 Remote Control、/background 與 /fork 支援、Haiku 5.5 在 Bedrock/Vertex/Foundry 的 /model 選擇器上線；帳號切換前新增確認提示，Edit 工具不再改變混合行結尾格式。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.339 於 2026-12-07 21:23 UTC 發布，主要更新如下：\n\n**Code Mode 擴充**\n• Remote Control 現可在 Code Mode 中使用\n• /background 和 /fork 指令現可在 Code Mode 中執行\n• Remote Control 工作階段可顯示執行中指令的即時輸出\n\n**模型支援**\n• Haiku 5.5 現可在 Amazon Bedrock、Google Vertex、Microsoft Foundry 的 /model 選擇器中選用\n\n**二進位預編譯**\n• 二進位檔改為 AOT（Ahead-Of-Time）預先編譯\n• 影響部分 Bun 環境變數的行為，升級前請留意\n\n**帳號切換提示**\n• 當對話繼續在不同帳號或組織下執行時，終端機現在會先顯示確認提示\n• 可透過設定關閉此提示\n\n**VS Code 整合**\n• 新安裝預設啟用新版面板（內含搜尋、工作階段重新命名、建議後續任務）\n\n**Bug 修復**\n• Edit 工具不再改寫混合 CRLF/LF 行結尾的檔案格式\n• Ctrl+C 和 Ctrl+D 現在可在權限提示和 MCP 表單中正常運作",
+      links: [
+        { label: "AICoder.com 報導", href: "https://aicoder.com/news/news-20261208-claude-code-2-1-339-aot-binaries-code-mode-remote-control-haiku-5-5", kind: "doc" },
+        { label: "GitHub Releases", href: "https://github.com/anthropics/claude-code/releases", kind: "gh" }
       ]
     }
   },
