@@ -1,6 +1,60 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "anthropic-explore-beta-2026-12-09",
+    date: "2026-12-09",
+    version: "Explore 測試版",
+    category: "new",
+    area: "desktop",
+    product: "claude",
+    title: "Anthropic 推出 Claude Explore 測試版：瀏覽並重用同事製作的 Artifact",
+    summary: "Anthropic 於 2026-12-09 推出 Claude Explore 測試版，Team 和 Enterprise 用戶可在網頁/桌面版瀏覽同事分享的 Artifact 並一鍵複製；適用全球（EU、UK 及 HIPAA 組織除外）。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-09 在網頁和桌面版推出 Claude Explore 測試版，主要功能如下：\n\n**核心功能**\n• 瀏覽同事分享的 Artifacts（如儀表板、計算機、任務追蹤器）\n• 點擊「Make your own」取得可供個人修改的私人副本\n\n**管理控制**\n• 組織負責人和管理員可在 Explore 頁面置頂精選 Artifact\n• 移除不當內容無需通知原作者\n\n**公開展示頁**\n• 另有公開頁面展示以 Claude 製作的作品，免登入可瀏覽\n• 建立或複製 Artifact 需有 Claude 帳號\n\n**可用性**\n• 測試版，Team 方案預設開啟，Enterprise 方案預設關閉（需管理員啟用）\n• 全球可用，EU、UK 及 HIPAA 就緒組織除外",
+      links: [
+        { label: "9to5Mac 報導", href: "https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/", kind: "doc" },
+        { label: "unite.ai 報導", href: "https://www.unite.ai/anthropic-launches-claude-explore-beta-for-reusing-shared-artifacts/", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-platform-async-tools-2026-12-09",
+    date: "2026-12-09",
+    version: "API 更新",
+    category: "new",
+    area: "mcp",
+    product: "claude",
+    title: "Claude Messages API 推出非同步工具與 Managed Agents 權限政策",
+    summary: "Claude Platform 於 2026-12-09 在 Messages API 新增非同步工具（Async Tools）支援，讓慢速工具呼叫可先回應再等待；Managed Agents 同步新增自訂工具的權限政策（auto/always_ask/always_allow）。",
+    body: {
+      kind: "feature",
+      description: "Claude Platform 於 2026-12-09 發布以下 API 更新：\n\n**非同步工具（Async Tools）**\n• Messages API 支援非同步工具呼叫，慢速工具（如外部查詢）可先回應再等待結果\n• 多個工具呼叫可同時等待，完成順序不固定\n• 審核確認僅對當前呼叫的輸入生效，非對其讀取的狀態\n\n**Managed Agents 權限政策**\n• 自訂工具可設定 `auto`、`always_ask`、`always_allow` 三種權限政策\n• MCP 工具集預設為 `always_ask`，自訂工具和 agent 工具集預設為 `always_allow`\n• Anthropic 建議大多數工具使用 `auto`",
+      links: [
+        { label: "Platform 文件：非同步工具安全", href: "https://platform.claude.com/docs/en/managed-agents/async-tools-safety", kind: "doc" },
+        { label: "opentools.ai 報導", href: "https://opentools.ai/news/claude-async-tools-managed-agents-permission-policies-pause-guide", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-340-2026-12-08",
+    date: "2026-12-08",
+    version: "v2.1.340",
+    category: "enh",
+    area: "desktop",
+    product: "claude-code",
+    title: "Claude Code v2.1.340：管理員可鎖定 Effort Level、mv 指令需確認、macOS 15+ 背景電腦使用",
+    summary: "Claude Code v2.1.340（2026-12-08）：管理員可鎖定組織 Effort Level；accept edits 模式下 mv 指令前需確認（影響無頭/排程任務）；macOS 15+ 電腦使用可背景運行；修復約 75 項問題。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.340 於 2026-12-08 發布，主要更新如下：\n\n**管理員功能**\n• 新設定可讓管理員鎖定整個組織的 Effort Level\n• Vertex AI + Enterprise Admin Console 組織用戶可從 /login 以 Google 帳號登入\n• 新增 Gateway 選項，拒絕未載入組織設定的用戶端請求\n\n**行為變更（重要）**\n• `accept edits` 模式下執行 `mv` 指令前現在會先提示確認\n• 無頭或排程任務若有 mv 指令將會卡住，請在更新前新增 `Bash(mv *)` allow rule\n\n**電腦使用**\n• macOS 15 或更新版本上，電腦使用功能可在背景運行，不佔用前景操作\n• Auto 模式現在會封鎖 MCP 伺服器的瀏覽器和模擬器操作（即使有 allow rule 亦然）\n\n**Bug 修復（約 75 項）**\n• 修復 git 無回應時 Claude Code 卡頓的問題\n• 修復部分外掛被意外停用的回歸問題\n• 修復 ~/.claude.json 含無效值時的當機問題",
+      links: [
+        { label: "aiagentnews.io 報導", href: "https://aiagentnews.io/stories/claude-code-v2-1-340-adds-an-effort-lock-and-changes-accept-edits-mode", kind: "doc" },
+        { label: "GitHub Releases", href: "https://github.com/anthropics/claude-code/releases", kind: "gh" }
+      ]
+    }
+  },
+  {
     id: "anthropic-usage-policy-cryptography-ban-2026-12-08",
     date: "2026-12-08",
     version: "使用政策更新",
