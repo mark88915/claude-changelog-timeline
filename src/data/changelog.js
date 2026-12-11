@@ -1,6 +1,44 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-duet-global-launch-2026-12-10",
+    date: "2026-12-10",
+    version: "全球開放",
+    category: "enh",
+    area: "desktop",
+    product: "claude",
+    title: "Claude Duet 移除候補名單：向全球 150+ 個國家 Pro/Max/Ultra/Team 用戶正式開放",
+    summary: "Anthropic 於 2026-12-10 移除 Claude Duet 候補名單，結束研究預覽階段，Pro、Max、Ultra 和 Team 方案用戶可在全球 150+ 個國家免費使用，支援 iOS、Android、Mac 和網頁版。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-10 宣布 Claude Duet 正式全球開放，主要細節如下：\n\n**可用性**\n• 移除候補名單（waitlist），結束研究預覽階段\n• 適用方案：Pro、Max、Ultra、Team\n• 可用國家：150+ 個國家和地區\n• 支援平台：iOS、Android、Mac、網頁版\n• 無額外費用，共用 Claude 和 Claude Code 的用量限制\n\n**功能說明**\n• Claude Duet 是一個主動式工作助理（proactive work agent）\n• 能夠主動代替用戶完成任務，不需要用戶全程監督\n• 以獨立應用程式形式運作\n\n**背景**\n• Claude Duet 最初於 2026-10-21 在美國以研究預覽形式推出\n• 此次全球開放是 Duet 功能正式向所有付費用戶普及的重要里程碑",
+      links: [
+        { label: "Android Authority 報導", href: "https://androidauthority.com/claude-duet-waitlist-3745442", kind: "doc" },
+        { label: "Testing Catalog 報導", href: "https://testingcatalog.com/anthropic-takes-claude-duet-out-of-research-preview", kind: "doc" },
+        { label: "Let's Data Science 報導", href: "https://letsdatascience.com/news/anthropic-takes-claude-duet-out-of-research-preview-295b501b", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-341-2026-12-09",
+    date: "2026-12-09",
+    version: "v2.1.341",
+    category: "enh",
+    area: "security",
+    product: "claude-code",
+    title: "Claude Code v2.1.341：沙箱預設不讀 AWS/SSH 憑證、新增 customHeadersHelper、修復大型檔案記憶體洩漏",
+    summary: "Claude Code v2.1.341（2026-12-09）：沙箱預設不讀取 ~/.aws 和 ~/.ssh 憑證（可透過 allowRead 恢復）；新增 customHeadersHelper 設定可在模型請求中加入自訂 HTTP 標頭；/compact 與 /rewind 加速；修復大型檔案編輯時記憶體暴增問題。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.341 於 2026-12-09 發布，主要更新如下：\n\n**安全性強化（重要）**\n• 沙箱指令預設不再讀取 `~/.aws`、`~/.ssh` 等儲存的登入憑證\n• 若需使用特定憑證，可透過 `sandbox.filesystem.allowRead` 設定恢復\n• 或將 `sandbox.credentials.preset` 設為 `\"none\"` 允許所有憑證\n\n**新設定：customHeadersHelper**\n• 新增 `customHeadersHelper` 設定，可執行指令並將結果作為 HTTP 標頭加入模型請求\n• 適用於需要短效 token 的 API 閘道（gateway）\n\n**效能提升**\n• `/compact`、auto-compact 和 `/rewind` 現在直接寫入摘要，不再起草後再寫入，速度更快\n\n**Bug 修復**\n• 修復 Claude 在一個回合中多次編輯大型檔案時記憶體增長 1GB 以上的問題\n• 修復 `/code-review` 在雲端 session 中忽略 `REVIEW.md` 的問題\n• 修復 Remote Control 重新連線後 session 標題被變更的問題\n• Windows 用戶注意：若之前新增了 PreToolUse hook 以解決 Bash 雙反斜線問題，請移除該 hook（此版本已修復，保留 hook 會導致指令被拒絕）\n• 自架 Runner 管理員請更新 git wrapper，本版新增了 symbolic-ref 等新指令需求",
+      links: [
+        { label: "dev.classmethod.jp 報導", href: "https://dev.classmethod.jp/en/articles/20261210-cc-updates-v2-1-341/", kind: "doc" },
+        { label: "KongchangAI 報導", href: "https://kongchang.com/en/articles/claude-code-v2-1-341-update-security-hardening-and-stability-fixes", kind: "doc" },
+        { label: "GitHub Releases", href: "https://github.com/anthropics/claude-code/releases", kind: "gh" }
+      ]
+    }
+  },
+  {
     id: "anthropic-explore-beta-2026-12-09",
     date: "2026-12-09",
     version: "Explore 測試版",
