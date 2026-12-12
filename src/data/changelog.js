@@ -1,6 +1,61 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "anthropic-risk-report-update-2026-12-11",
+    date: "2026-12-11",
+    version: "風險報告更新",
+    category: "new",
+    area: "security",
+    product: "claude",
+    title: "Anthropic 更新 AI 風險評估：自動化 AI 研發風險升至「不確定」，延遲下一代前沿模型訓練",
+    summary: "Anthropic 於 2026-12-11 更新 8 月版 AI 風險報告：自動化 AI 研發風險從「低」升至「不確定」，失準風險維持「低」但已上升；另延遲下一代前沿模型訓練，調動 100+ 名員工至安全與對齊工作。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-10 至 11 日發布其 8 月風險報告的更新版本，重要調整如下：\n\n**風險評級變化**\n• 自動化 AI 研發（Automated AI R&D）風險：從「低」升至「不確定」\n• AI 失準（Misalignment）風險：維持「低」，但已較 8 月評估上升\n• 觸發原因：內部代號「Model 7」的新模型能力大幅超越 8 月評估的模型，使風險難以評估\n\n**採取的緩解措施**\n• 延遲下一代前沿預訓練至 2027 年 1 月\n• 調動 100 名以上員工至對齊與安全工作\n• 安全性是本次評估調整的核心考量\n\n**背景說明**\n• 此報告更新伴隨 81 頁詳細報告同步發布\n• Anthropic 承認部分失準風險評估依賴主觀判斷",
+      links: [
+        { label: "Anthropic 官方報告更新", href: "https://www.anthropic.com/news/risk-report-updates", kind: "doc" },
+        { label: "Al Jazeera 報導", href: "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment", kind: "doc" },
+        { label: "The Hill 報導", href: "https://thehill.com/policy/technology/6275068-anthropic-catastrophic-ai-risk-assessment/", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-345-2026-12-10",
+    date: "2026-12-10",
+    version: "v2.1.345",
+    category: "enh",
+    area: "performance",
+    product: "claude-code",
+    title: "Claude Code v2.1.345：Workflow Resume、企業 SSO 擴充（Vertex AI + Entra ID）、/changelog 指令重命名",
+    summary: "Claude Code v2.1.345（2026-12-10）：新增 Workflow Resume 可在 /workflows 按 p 恢復失敗流程；企業用戶可透過 Vertex AI（Workforce Identity）和 Foundry（Microsoft Entra ID）登入；全螢幕模式支援 Shift+點擊選取文字；/release-notes 重命名為 /changelog。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.345 於 2026-12-10 發布，主要更新如下：\n\n**Workflow Resume（新功能）**\n• 可在 /workflows 中按 `p` 恢復已失敗或停止的工作流程\n• 已完成的 agent 不會重新執行，節省時間與 token\n\n**企業 SSO 擴充**\n• 組織管理員可透過 Anthropic Enterprise Admin Console 設定以下登入方式：\n  - Vertex AI：使用 Workforce Identity 登入\n  - Foundry：使用 Microsoft Entra ID 登入\n• 透過 `/login` 指令即可使用\n\n**全螢幕文字選取**\n• 全螢幕模式現在支援 Shift+點擊選取文字（點擊起點，再 Shift+點擊終點）\n\n**指令重命名**\n• `/release-notes` 重命名為 `/changelog`\n• `claude login` / `claude logout` 更新為 `claude auth login` / `claude auth logout`\n\n**管理設定**\n• 管理員可設定 Web Fetch 允許網站清單（免提示）\n• 沙箱排除項目的修改限制為管理員\n\n**模型回退**\n• 安全過濾器判定為密碼分析相關的訊息將自動切換至備用模型\n\n**Bug 修復**\n• 修復 Node.js 18/20 的 npm install 拉取舊版本問題",
+      links: [
+        { label: "aiagentnews.io 報導", href: "https://aiagentnews.io/stories/claude-code-v2-1-345-adds-workflow-resume-and-new-enterprise-sign-in-options", kind: "doc" },
+        { label: "KongchangAI 詳解", href: "https://kongchang.com/en/articles/claude-code-v2-1-345-release-an-in-depth-breakdown", kind: "doc" },
+        { label: "GitHub Releases", href: "https://github.com/anthropics/claude-code/releases", kind: "gh" }
+      ]
+    }
+  },
+  {
+    id: "anthropic-unified-changelog-2026-12-10",
+    date: "2026-12-10",
+    version: "統一日誌",
+    category: "new",
+    area: "desktop",
+    product: "claude",
+    title: "Anthropic 推出統一更新日誌頁面 claude.com/changelog，整合所有產品更新",
+    summary: "Anthropic 於 2026-12-10 在 claude.com/changelog 推出統一更新日誌，將 Claude、Claude Code、API 等各產品的更新彙整至單一頁面，方便用戶追蹤最新變更。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-10 在 claude.com/changelog 推出統一的更新日誌頁面，主要特色如下：\n\n**核心功能**\n• 整合 Claude 產品（claude.ai）、Claude Code、API/平台等各產品的更新\n• 取代原先分散在各文件頁面的更新紀錄\n• 提供用戶一個追蹤所有 Claude 相關更新的統一入口\n\n**背景**\n• 此前 Claude 更新分散在 support.claude.com、platform.claude.com/docs/en/release-notes、code.claude.com/docs 等多個頁面\n• 統一日誌頁面讓開發者和用戶更容易掌握最新功能",
+      links: [
+        { label: "AI Compass 報導", href: "https://ashutoshai.com/ai-compass/2026/12/10/", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-duet-global-launch-2026-12-10",
     date: "2026-12-10",
     version: "全球開放",
