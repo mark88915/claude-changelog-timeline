@@ -1,6 +1,25 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-code-v2-1-346-2026-12-11",
+    date: "2026-12-11",
+    version: "v2.1.346",
+    category: "enh",
+    area: "security",
+    product: "claude-code",
+    title: "Claude Code v2.1.346：macOS 沙箱可建立 Git 儲存庫、修復 Worktree 刪除問題、OTEL 改進",
+    summary: "Claude Code v2.1.346（2026-12-11）：新增 sandbox.allowNewRepositories 允許 macOS 沙箱指令在專案內複製/建立 Git 儲存庫；修復刪除背景 session 誤刪另一 session 仍使用的 worktree；沙箱現保持 Claude Code 執行檔唯讀；OTEL 可觀察性改進；83 項 CLI 變更、2 項系統提示變更。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.346 於 2026-12-11 發布，主要更新如下：\n\n**沙箱新設定（macOS）**\n• 新增 `sandbox.allowNewRepositories` 設定（僅限 macOS）\n• 啟用後，沙箱指令可在專案目錄內複製或建立 Git 儲存庫\n• 只有在確實需要沙箱指令複製/建立 Repo 時才應開啟\n\n**重要 Bug 修復：Worktree 保護**\n• 修復在 claude agents 中刪除背景 session 時，會同時刪除另一個 session 仍在使用的 worktree（及其未提交的變更）\n• 刪除背景 session 現在會保留其他 session 仍在使用的 worktrees\n\n**沙箱安全性變更（重大）**\n• macOS 和 Linux 上的沙箱現在保持 Claude Code 自身程式為唯讀\n• 若你的專案在沙箱內安裝 Claude Code 或 Agent SDK，需在沙箱外執行 npm ci 或更新該套件\n• Linux 上使用 bwrap/socat 的沙箱變更屬於重大變更\n\n**OTEL 可觀察性改進**\n• 多項 OpenTelemetry 可觀察性功能改進\n\n**多平台修復**\n• 包含多個平台特定的錯誤修復\n\n共 83 項 CLI 變更、2 項系統提示變更",
+      links: [
+        { label: "ClaudeCodeLog 推文", href: "https://x.com/ClaudeCodeLog/status/2131563675374743689", kind: "doc" },
+        { label: "KongchangAI 分析", href: "https://kongchang.com/en/articles/claude-code-v2-1-346-update-analysis-sandbox-otel-observability-and-multi-platform-fixes", kind: "doc" },
+        { label: "GitHub Releases", href: "https://github.com/anthropics/claude-code/releases", kind: "gh" }
+      ]
+    }
+  },
+  {
     id: "anthropic-risk-report-update-2026-12-11",
     date: "2026-12-11",
     version: "風險報告更新",
