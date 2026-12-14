@@ -1,6 +1,28 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-design-standalone-closure-2026-12-14",
+    date: "2026-12-14",
+    version: "產品關閉",
+    category: "brk",
+    area: "desktop",
+    product: "claude",
+    title: "Claude Design 獨立站台今日正式關閉，專案需遷移至 Claude 主應用程式",
+    summary: "Claude Design 獨立站台（claude.ai/design）於 2026-12-14 正式關閉。用戶需事先將專案遷移至 Claude 主應用程式；聊天記錄及留言不會轉移，空白或範本主題的設計系統也無法遷移。Claude Code 的 /design MCP server 和 /design-login 指令針對舊站台的功能亦同步停止運作。",
+    body: {
+      kind: "breaking",
+      description: "Claude Design 獨立站台（claude.ai/design）於 2026-12-14 正式停止服務，主要重點如下：\n\n**遷移方式**\n• 專案擁有者可使用舊站台上的「Move to Claude」選項進行遷移\n• 遷移功能分批推出，部分帳號可能尚未出現此選項\n\n**無法遷移的內容**\n• 與 Claude 的設計聊天記錄\n• 專案上的留言\n• 空白或使用內建範本主題建立的設計系統\n\n**已發布的頁面**\n• 使用「Publish as artifact」發布的頁面在關閉後仍可繼續使用\n\n**Claude Code 影響**\n• /design 指令仍可在 Claude Code 中使用\n• MCP server 和 /design-login、/design-sync 指令針對舊站台的功能將停止運作\n• /design-sync 仍可將設計系統發布至 Claude 主應用程式",
+      migration: {
+        title: "遷移至 Claude 主應用程式",
+        text: "在舊站台關閉前，使用「Move to Claude」選項遷移你的專案；或先下載/儲存重要設計資產"
+      },
+      links: [
+        { label: "Anthropic 官方遷移指南", href: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude", kind: "doc" },
+        { label: "DEV Community 報導", href: "https://dev.to/raxxostudios/claude-design-moves-into-claude-old-site-shuts-december-14-370", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-code-v2-1-346-2026-12-11",
     date: "2026-12-11",
     version: "v2.1.346",
