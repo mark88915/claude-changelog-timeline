@@ -1,6 +1,60 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "anthropic-institute-agent-teams-2026-12-15",
+    date: "2026-12-15",
+    version: "研究報告",
+    category: "new",
+    area: "model",
+    product: "claude",
+    title: "Anthropic Institute 報告：AI 代理工時自 2025 年底增加 500 倍，研究員平均同時協作 10 個代理",
+    summary: "Anthropic Institute 發布最新報告，指出 Anthropic 內部 AI 代理工作時數自 2025 年底以來增加約 500 倍，中位數研究員同時與多達 10 個代理協作，38% 的代理正在協作中。",
+    body: {
+      kind: "feature",
+      description: "Anthropic Institute 於 2026-12-15 前後發布報告，揭示 AI 代理在 Anthropic 內部研究工作中的爆炸性成長：\n\n**主要數據**\n• 自 2025 年底以來，AI 代理工作時數增加約 500 倍\n• 中位數研究員同時與最多 10 個代理協作\n• 38% 的代理正在協作（協同工作）中\n\n**背景**\n• 此報告說明 AI 代理如何改變 Anthropic 內部的研究性質\n• 與 2025 年底相比，代理參與度大幅躍升，反映代理能力的快速進步",
+      links: [
+        { label: "@AnthropicAI 推文", href: "https://x.com/AnthropicAI/status/2132907661876142081", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "anthropic-deceptive-recruitment-disruption-2026-12-15",
+    date: "2026-12-15",
+    version: "安全公告",
+    category: "new",
+    area: "security",
+    product: "claude",
+    title: "Anthropic、OpenAI、Meta 聯合阻斷欺騙性招募行動：防止 Claude 被用於支持俄羅斯烏克蘭戰爭",
+    summary: "Anthropic 於 2026-12-15 與 OpenAI、Meta 聯合宣布，成功識別並阻斷一個試圖欺騙性招募外國人以支持俄羅斯入侵烏克蘭的行動，三家公司各自公開說明該行動如何利用其服務。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-15 與 OpenAI、Meta 聯合發布聲明，揭露並阻斷一個涉及俄羅斯烏克蘭戰爭的惡意行動：\n\n**行動概述**\n• 一個欺騙性行動試圖招募外國人支持俄羅斯入侵烏克蘭\n• Anthropic、OpenAI、Meta 三家公司均偵測到此行動利用其 AI 服務\n• 三家公司聯合分享各自平台上的發現與應對措施\n\n**意義**\n• 這是 AI 公司在國家安全威脅上罕見的跨公司聯合行動\n• 展示 AI 安全監控能力在識別濫用行為方面的應用\n• Anthropic 官方部落格同日發布詳細報告",
+      links: [
+        { label: "Anthropic 官方新聞稿", href: "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia", kind: "doc" },
+        { label: "@AnthropicAI 推文", href: "https://x.com/AnthropicAI/status/2132933588140392879", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-plugins-api-ga-2026-12-14",
+    date: "2026-12-14",
+    version: "GA 發布",
+    category: "new",
+    area: "mcp",
+    product: "claude",
+    title: "Claude Plugins API 正式 GA：Claude Enterprise 管理員可透過 Admin API 管理插件，無需 beta header",
+    summary: "Anthropic 於 2026-12-14 將 Plugins API 升為正式版（GA），Claude Enterprise 管理員可透過 Admin API 金鑰列出、發布、設定插件版本與存取權限，不再需要 ce-plugins-2026-09-01 beta header。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-14 正式將 Plugins API 從 beta 升為 GA，主要更新如下：\n\n**核心功能**\n• 移除 `ce-plugins-2026-09-01` beta header 要求\n• 管理員可透過 Organization Settings > API 取得 Enterprise Admin API 金鑰\n• 支援操作：列出組織插件、發布新插件及版本、設定成員使用的版本、設定存取權限\n\n**權限範圍**\n• `read:plugins`：檢視插件\n• `write:plugins`：發布、設定版本或變更存取權限\n\n**適用限制**\n• 僅適用於 Claude Enterprise 組織\n• Platform、Console 客戶及啟用 HIPAA 的組織暫不支援\n\n**背景**\n• Plugins API 自 2026-09-01 開始 beta 測試\n• GA 後擁有約 18 個端點，提供完整插件生命週期管理能力",
+      links: [
+        { label: "Claude Platform Docs - Plugins API", href: "https://platform.claude.com/docs/en/manage-claude/plugins-api", kind: "doc" },
+        { label: "Dataconomy 報導", href: "https://dataconomy.com/2026/12/15/anthropic-makes-claude-plugins-api-generally-available-for/", kind: "doc" },
+        { label: "TokenPost 報導", href: "https://www.tokenpost.com/news/technology/74851", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-design-standalone-closure-2026-12-14",
     date: "2026-12-14",
     version: "產品關閉",
