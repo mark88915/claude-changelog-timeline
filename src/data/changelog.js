@@ -1,6 +1,65 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-science-app-closure-2026-12-16",
+    date: "2026-12-16",
+    version: "產品關閉",
+    category: "brk",
+    area: "desktop",
+    product: "claude",
+    title: "Claude Science 獨立應用程式正式關閉：Pro/Max/Ultra/Team 方案今日停止服務",
+    summary: "Claude Science 獨立應用程式於 2026-12-16 正式對 Pro、Max、Ultra、Team 方案用戶關閉；Enterprise 方案延至 2027-01-08。用戶可前往 claude.ai/move-claude-science 將工作資料遷移至 Claude 主應用程式，原始資料仍保留在原裝置上。",
+    body: {
+      kind: "breaking",
+      description: "Claude Science 獨立應用程式於 2026-12-16 正式停止服務，主要重點如下：\n\n**關閉時程**\n• Pro、Max、Ultra、Team 方案：2026-12-16 關閉\n• Enterprise 方案：延至 2027-01-08 關閉\n\n**遷移方式**\n• 前往 claude.ai/move-claude-science 選擇要加入 Claude 主應用的工作資料\n• 加入後為複本，原始資料仍保留在原裝置或伺服器上\n• 遷移透過 Claude Science plugin 在 Claude 網頁版及桌面版繼續存取\n\n**無法遷移的內容**\n• 與 Claude 的聊天記錄\n• 專案上的留言\n\n**背景**\n• Claude Science 最初於 2026 年 6 月推出，為科學家設計的 AI 工作台\n• 此次整合是 Anthropic 將獨立工具統一至 Claude 主應用的持續計劃一部分（同期 Claude Design 於 12-14 關閉）",
+      migration: {
+        title: "遷移至 Claude 主應用程式",
+        text: "前往 claude.ai/move-claude-science，選擇要遷移的工作資料，完成後透過 Claude Science plugin 繼續存取"
+      },
+      links: [
+        { label: "Anthropic 官方 Changelog", href: "https://claude.com/changelog/claude-science-moving-into-claude", kind: "doc" },
+        { label: "Migration FAQ", href: "https://claude.com/docs/claude-science/migration-faq", kind: "doc" },
+        { label: "DataStudios 報導", href: "https://www.datastudios.org/post/claude-science-app-shuts-down-december-16-moves-into-claude", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "sign-in-with-claude-beta-2026-12-16",
+    date: "2026-12-16",
+    version: "Beta",
+    category: "new",
+    area: "mcp",
+    product: "claude",
+    title: "Sign in with Claude（Beta）：用戶可用 Claude 帳號登入支援的插件、應用及網站",
+    summary: "Anthropic 推出「Sign in with Claude」Beta 功能，讓用戶以其 Claude 帳號直接登入支援此功能的插件、第三方應用程式和網站，簡化認證流程；目前為測試版，端點與行為仍可能異動。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-16 前後推出「Sign in with Claude」Beta 功能：\n\n**核心功能**\n• 用戶可使用其 Claude 帳號登入支援此功能的插件、應用程式和網站\n• 目前為測試版（Beta），端點、參數與行為仍可能變更\n\n**相關背景**\n• 與 2026-11-03 推出的「Plugin 自動連線」功能互補：後者讓 Team/Enterprise 管理員設定插件在登入 Claude 時自動連線\n• Sign in with Claude 是 Anthropic OAuth 生態系的延伸，以 auth.claude.com 作為授權伺服器\n• 開發者需參閱 Platform docs 中的 OAuth Apps 文件以整合此功能\n\n**注意事項**\n• Beta 期間不保證向後相容性\n• 目前適用方案尚未完整揭露",
+      links: [
+        { label: "Sign in with Claude 說明", href: "https://cellcog.ai/blog/sign-in-with-claude", kind: "doc" },
+        { label: "Claude Platform OAuth Apps 文件", href: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/overview.md", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-platform-api-tracing-compaction-2026-12-16",
+    date: "2026-12-16",
+    version: "API 更新",
+    category: "enh",
+    area: "performance",
+    product: "claude",
+    title: "Claude Developer Platform 新增 Advisor 模型呼叫追蹤與 Managed Agents 壓縮可觀察性",
+    summary: "Claude Developer Platform 於 2026-12-16 新增 API 追蹤功能，支援 advisor 模型呼叫的 request span 追蹤，並在 Managed Agents 壓縮記錄中顯示模型與 token 用量；使用壓縮 span 讀取用量的查詢可能需要更新。",
+    body: {
+      kind: "feature",
+      description: "Claude Developer Platform 於 2026-12-16 新增以下可觀察性功能：\n\n**新增追蹤功能**\n• Advisor 模型呼叫現可在 request span 中追蹤\n• Managed Agents 壓縮（compaction）記錄現可顯示模型與 token 使用量\n\n**潛在影響**\n• 原本從「壓縮 span」讀取壓縮用量的查詢可能需要更新，以符合新的資料結構\n\n**背景**\n• 此更新是 Anthropic 持續擴充 Managed Agents 可觀察性能力的一部分\n• OpenTelemetry 追蹤整合已受多個可觀察性平台（Arize、LangSmith、Opik 等）支援",
+      links: [
+        { label: "Releasebot Anthropic 更新", href: "https://releasebot.io/updates/anthropic/claude-developer-platform", kind: "doc" },
+        { label: "Claude Platform 可觀察性文件", href: "https://platform.claude.com/docs/en/managed-agents/observability", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "anthropic-institute-agent-teams-2026-12-15",
     date: "2026-12-15",
     version: "研究報告",
