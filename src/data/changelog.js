@@ -1,6 +1,92 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-code-v2-1-352-2026-12-17",
+    date: "2026-12-17",
+    version: "v2.1.352",
+    category: "new",
+    area: "slash-command",
+    product: "claude-code",
+    title: "Claude Code v2.1.352：/code-review --stack、MCP 單一參數權限規則、/diff 多儲存庫分頁",
+    summary: "新增 /code-review --stack 堆疊分支審查、MCP 工具參數層級的 deny/ask 規則、pluginRedirects 管理設定，以及 Google Cloud 上的 fast mode。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.352（2026-12-17）重點：\n\n**新增**\n• `/code-review --stack`：一次審查分支與其堆疊的所有分支；搭配 `--comment` 時各 finding 會發到對應分支的 PR\n• 可對單一 MCP 工具參數設定 deny/ask 規則，例如 `mcp__github__create_pull_request(repo:acme*)`\n• `pluginRedirects` 管理設定：組織可將使用者從某外掛導向自家 marketplace 中審核過的副本\n• `/diff` 為 session 內每個儲存庫（含 `/add-dir` 加入者）提供分頁\n• `sandbox.network.allowLocalPorts`（macOS）與 `OTEL_LOG_TOOL_NAMES`\n• Claude Models on Google Cloud 支援 fast mode（`/fast`，Claude Desktop 除外）\n\n**修正**\n• `claude -p` 只回傳部分回答\n• Linux/WSL 上移除 worktree 時誤刪掛載磁碟檔案\n• `claude purge` 誤刪路徑相似的其他專案 session",
+      links: [
+        { label: "Claude Code Releases", href: "https://github.com/anthropics/claude-code/releases", kind: "gh" }
+      ]
+    }
+  },
+  {
+    id: "anthropic-claude-conjectures-2026-12-17",
+    date: "2026-12-17",
+    version: "公告",
+    category: "new",
+    area: "model",
+    product: "claude",
+    title: "Anthropic 發布「Introducing Claude Conjectures」",
+    summary: "Anthropic 於 2026-12-17 在官方新聞頁發布「Introducing Claude Conjectures」；細節尚待官方頁面進一步確認。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 官方新聞頁於 2026-12-17 列出「Introducing Claude Conjectures」一文。目前取得的資訊僅有標題，內容細節待確認。",
+      links: [
+        { label: "Anthropic News", href: "https://www.anthropic.com/news", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-platform-rust-sdk-efs-2026-12-17",
+    date: "2026-12-17",
+    version: "Platform",
+    category: "new",
+    area: "api",
+    product: "claude",
+    title: "Claude Platform：Rust SDK 公開 Beta、EFS 可轉供客戶、OpenTelemetry 匯出正式推出",
+    summary: "Rust SDK 進入公開 Beta；Enterprise Frontier Safeguards 可由核准公司提供給其客戶（Beta）；OpenTelemetry 匯出不再需要 beta header；新增依標籤拆分的用量與成本分析 API（Beta）。",
+    body: {
+      kind: "feature",
+      description: "Platform Release Notes（2026-12-16 ~ 17）：\n\n• **Rust SDK（公開 Beta）**：`cargo add anthropic`，支援型別化請求、串流、結構化輸出、重試、分頁與 OpenTelemetry tracing；1.0 前的小版本可能含破壞性變更\n• **EFS（12-17，Beta）**：核准的公司可將 Enterprise Frontier Safeguards 提供給自己的合格客戶\n• **OpenTelemetry 匯出離開 Beta**：telemetry destinations API 不再需要 `telemetry-destinations-2026-08-11` header\n• **Usage and Cost Analytics API（Beta）**：可依標籤（如成本代碼）拆分用量與成本，適用合格 Enterprise 組織\n• Compliance API Activity Feed 僅記錄目的地 URL 的 scheme、host、port",
+      links: [
+        { label: "Platform Release Notes", href: "https://platform.claude.com/docs/en/release-notes/overview", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "anthropic-arm-model-hardware-standard-2026-12-16",
+    date: "2026-12-16",
+    version: "公告",
+    category: "new",
+    area: "model",
+    product: "claude",
+    title: "Anthropic 與 Arm 合作推進 Model Hardware Standard",
+    summary: "Anthropic 發布「Advancing the Model Hardware Standard with Arm」，延續 8 月推出的 MHS（讓 AI agent 操作實體設備的規範）。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-16 發布「Advancing the Model Hardware Standard with Arm」。Model Hardware Standard（MHS）為 8 月預覽的規範，讓 AI agent 透過標準協定（含 MCP）操作實驗室與工廠設備。與 Arm 合作的具體內容待確認。",
+      links: [
+        { label: "Anthropic News", href: "https://www.anthropic.com/news", kind: "doc" },
+        { label: "MHS Research Preview", href: "https://www.anthropic.com/news/model-hardware-standard-research-preview", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-349-2026-12-16",
+    date: "2026-12-16",
+    version: "v2.1.349",
+    category: "new",
+    area: "mcp",
+    product: "claude-code",
+    title: "Claude Code v2.1.349：MCP 事件訂閱 Beta、Claude Platform 內建外掛、子代理並行上限提高",
+    summary: "新增 MCP 伺服器事件訂閱（opt-in beta）、搜尋 Claude API 文件的內建外掛，並將並行子代理預設上限由 20 提高到 64。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.349（2026-12-16）：\n\n• MCP 伺服器事件訂閱（opt-in beta，Pro/Max/Ultra）\n• Claude Platform 內建外掛，可搜尋 Claude API 文件（互動式終端機）\n• 新增 `CLAUDE_CODE_WEB_SEARCH_MODEL` 指定網頁搜尋模型\n• 並行子代理預設上限 20 → 64（記憶體 4GB 以下為 32），可用 `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` 覆寫\n• macOS/Linux 沙盒 session 在空資料夾執行 shell 啟動檔，專案內 alias 不再載入\n• 修正 crash 後恢復 session 可能重跑指令或編輯\n\n另 v2.1.350、v2.1.351 為錯誤修正與穩定性更新。",
+      links: [
+        { label: "Claude Code Releases", href: "https://github.com/anthropics/claude-code/releases", kind: "gh" }
+      ]
+    }
+  },
+  {
     id: "claude-science-app-closure-2026-12-16",
     date: "2026-12-16",
     version: "產品關閉",
