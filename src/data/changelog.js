@@ -1,6 +1,57 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-code-v2-1-353-2026-12-18",
+    date: "2026-12-18",
+    version: "v2.1.353",
+    category: "new",
+    area: "mcp",
+    product: "claude-code",
+    title: "Claude Code v2.1.353：MCP 伺服器 Skills 正式推出、find -prune -delete 安全修正",
+    summary: "MCP 伺服器提供的 Skills 正式 GA，新增 ctrl+x d 快速拒絕、Opus 4.1 退役警告，並修正沙箱與 find 誤刪問題。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.353（2026-12-18）重點：\n\n**新增**\n• 來自 MCP 伺服器的 Skills 正式推出（GA）\n• `claude -p --output-format json` 新增 `earlier_results` 欄位\n• `ctrl+x d` 拒絕被擋的網站或指令並進入下一個提示\n• 全螢幕 transcript 在 Ghostty 與 kitty 顯示圖片縮圖（可用 `CLAUDE_CODE_IMAGE_THUMBNAILS=0` 關閉）\n• Claude Opus 4.1 退役警告（Bedrock 將於 2027-01-08 退役）\n• `claude doctor` 新增 Claude in Chrome 區段\n\n**修正**\n• 受管理的 `sandbox` 值（如 false）在 macOS 誤啟用沙箱（2.1.352 回歸）\n• `find` 同時使用 `-prune` 與 `-delete` 會刪除被排除資料夾內檔案，現在會拒絕此類指令\n• `/rewind` 不再覆寫或刪除僅由前一段對話編輯的檔案\n• MCP HTTP 通知串流中斷造成的「connection closed」錯誤\n• 關閉所有工具（`--tools \"\"`）時 Claude 捏造工具呼叫與測試結果",
+      links: [
+        { label: "Claude Code Releases", href: "https://github.com/anthropics/claude-code/releases", kind: "gh" }
+      ]
+    }
+  },
+  {
+    id: "anthropic-ai-research-safeguards-2026-12-18",
+    date: "2026-12-18",
+    version: "公告",
+    category: "enh",
+    area: "security",
+    product: "claude",
+    title: "Anthropic 宣布擴大 AI 研究相關防護",
+    summary: "負責任擴展官 Sam McCandlish 說明將阻擋下一代 Opus 的預訓練研究協助，並減緩 Claude 在 LLM 研發上的進步。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-18 發布「Expanding our safeguards on AI research」，說明計畫阻擋 Claude 協助下一代 Opus 模型的預訓練研究，並減緩 Claude 在 LLM 研究與開發上的能力提升。",
+      links: [
+        { label: "Anthropic News", href: "https://www.anthropic.com/news", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-platform-mcp-tool-images-tls-2026-12-18",
+    date: "2026-12-18",
+    version: "Platform",
+    category: "new",
+    area: "mcp",
+    product: "claude",
+    title: "Claude API：MCP 工具圖片（beta）、TLS 憑證改用 P-384、外掛內容掃描",
+    summary: "帶 mcp-client-2026-11-21 beta header 時可接收 MCP 工具回傳的圖片；API 憑證將改用 P-384 金鑰。",
+    body: {
+      kind: "feature",
+      description: "Claude Platform 2026-12-18 更新：\n\n• MCP 工具圖片（beta）：使用 `mcp-client-2026-11-21` beta header，Claude 可接收 MCP 工具回傳的圖片，並出現在 `mcp_tool_result` 區塊\n• TLS 憑證變更：Claude API、Console 與 claude.ai 憑證改用 P-384 金鑰；若使用 TLS 1.2 且不支援 P-384，請啟用 TLS 1.3（建議）或 P-384，未來 API 將要求 TLS 1.3；有憑證固定者需檢查\n• 外掛更新：組織擁有外掛的 Git 同步更新可等待內容掃描，期間成員維持目前版本；若 Plugins API 程式碼把最新版本視為服務版本，需更新",
+      links: [
+        { label: "Platform Release Notes", href: "https://platform.claude.com/docs/en/release-notes/overview", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-code-v2-1-352-2026-12-17",
     date: "2026-12-17",
     version: "v2.1.352",
