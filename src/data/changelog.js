@@ -1,6 +1,23 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-code-fullscreen-vscode-gateway-2026-12-19",
+    date: "2026-12-19",
+    version: "2026-12-19",
+    category: "enh",
+    area: "desktop",
+    product: "claude-code",
+    title: "Claude Code：全螢幕文字選取、VS Code 復原舊訊息、LLM gateway 公司登入",
+    summary: "全螢幕模式支援鍵盤選取文字與開啟連結，VS Code 可復原較舊訊息，管理員可透過 LLM gateway 設定公司登入。",
+    body: {
+      kind: "feature",
+      description: "Claude Code 於 2026-12-19 的更新：\n\n• 全螢幕模式新增鍵盤文字選取與連結開啟\n• VS Code 擴充功能可復原較舊的訊息\n• 管理員可透過 LLM gateway 為 Claude Code 設定公司登入",
+      links: [
+        { label: "Claude Code Changelog", href: "https://code.claude.com/docs/en/changelog", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-code-v2-1-353-2026-12-18",
     date: "2026-12-18",
     version: "v2.1.353",
