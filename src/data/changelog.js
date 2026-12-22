@@ -1,6 +1,58 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-opus-sonnet-5-6-2026-12-21",
+    date: "2026-12-21",
+    version: "Opus 5.6 / Sonnet 5.6",
+    category: "new",
+    area: "model",
+    product: "claude",
+    title: "Claude Opus 5.6 與 Sonnet 5.6 發布",
+    summary: "兩款新模型上線，Opus 5.6 定價 $4/$20、Sonnet 5.6 定價 $2/$10（每百萬 token），並新增 thinking titles beta。",
+    body: {
+      kind: "feature",
+      description: "2026-12-21 Anthropic 發布 Claude Opus 5.6（claude-opus-5-6，適用長時間代理式程式開發與知識工作）與 Claude Sonnet 5.6（claude-sonnet-5-6，適用範圍明確的程式、代理與企業工作負載）。\n\n• Opus 5.6：輸入 $4／輸出 $20 每百萬 token；需保留資料 30 天（符合 ZDR 資格者除外）；Google Cloud 上支援 fast mode\n• Sonnet 5.6：輸入 $2／輸出 $10 每百萬 token；thinking 恆開、預設 effort 為 medium（5.5 為 high）\n• 從 5.5 遷移需注意：修改系統提示、工具或歷史訊息、關閉 thinking 可能導致錯誤；thinking 摘要改為推理結束後才送達\n• 新增停止原因 schema_enforcement_failed（結構化輸出或 strict tool call 不符合 schema 時）\n• 新增 thinking titles（beta）：thinking.display 設為 \"titles\"，並加上 thinking-display-titles-2026-12-01 beta header\n• 新增 Academy enrollments API（Enterprise Admin API，read:academy 權限）",
+      links: [
+        { label: "API Release Notes", href: "https://platform.claude.com/docs/en/release-notes/overview", kind: "doc" },
+        { label: "Anthropic News", href: "https://www.anthropic.com/news", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-354-2026-12-21",
+    date: "2026-12-21",
+    version: "v2.1.354",
+    category: "new",
+    area: "model",
+    product: "claude-code",
+    title: "Claude Code v2.1.354：預設模型升級為 Opus 5.6 / Sonnet 5.6、檔案傳輸、sandbox.filesystem.ask",
+    summary: "Opus 5.6 與 Sonnet 5.6（1M context）成為預設模型，新增連接器檔案傳輸與沙箱詢問路徑設定。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.354（2026-12-21）重點：\n\n• Claude Opus 5.6 與 Sonnet 5.6 成為多數方案與供應商的預設 Opus / Sonnet 模型，均支援 1M context\n• Opus 5.6 在 Google Cloud（Vertex）支援 fast mode\n• Claude 可傳送本機檔案至支援的連接器，並儲存連接器提供的檔案（Team／Enterprise 需由 owner 啟用 File transfers）\n• 新增 `sandbox.filesystem.ask`：列出沙箱指令需經提示允許才能開啟的路徑\n• 自動記憶 MEMORY.md 超過 200 行或 25KB 時，啟動與 /status 會顯示警告\n• 重大變更：若 CLAUDE_CODE_EXTRA_BODY 將 thinking 設為 disabled 或 between_tools，Sonnet 5.6 會回傳錯誤，請移除設定或固定使用 Sonnet 5.5\n• 還原 2.1.353 的 SubagentStop hook 變更，請改用 StructuredOutput 的 PreToolUse hook",
+      links: [
+        { label: "Claude Code Changelog", href: "https://code.claude.com/docs/en/changelog", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "anthropic-alignment-constitution-speed-limit-2026-12-21",
+    date: "2026-12-21",
+    version: "公告",
+    category: "enh",
+    area: "security",
+    product: "claude",
+    title: "Anthropic 發布對齊報告、更新 Claude 憲章並試行 AI 自我改進「速限」",
+    summary: "兩份對齊技術報告、Claude 憲章更新，以及讓新前沿模型 14 天不參與能力研究的速限試行。",
+    body: {
+      kind: "feature",
+      description: "Anthropic 於 2026-12-21 發布：\n\n• 「Sharing our current approach to aligning Claude」：對齊訓練方法與對齊評估兩份技術報告\n• 「Updating Claude's constitution」：更新描述 Claude 品格與行為準則的憲章\n• 「Piloting a speed limit on AI self-improvement」：分享讓新前沿模型 14 天不得參與能力研究的試行經驗",
+      links: [
+        { label: "Anthropic News", href: "https://www.anthropic.com/news", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-code-fullscreen-vscode-gateway-2026-12-19",
     date: "2026-12-19",
     version: "2026-12-19",
