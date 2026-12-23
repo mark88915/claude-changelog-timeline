@@ -1,6 +1,44 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-platform-resumable-messages-claude-tag-api-2026-12-22",
+    date: "2026-12-22",
+    version: "Resumable Messages (beta)",
+    category: "new",
+    area: "api",
+    product: "claude",
+    title: "Resumable Messages beta、Claude Tag API 憑證管理、用量報表欄位可為 null",
+    summary: "Messages API 新增可續傳回應（beta），Claude Tag API 可管理服務憑證與網域，用量與成本報表部分欄位可能為 null。",
+    body: {
+      kind: "feature",
+      description: "2026-12-22 Claude Platform 更新：\n\n• Resumable Messages（beta）：加上 resumption-2026-10-08 beta header 後，因 max_tokens、伺服器逾時或 pause_turn 而中斷的回應可回傳 resumption token，用戶端將完整區塊連同 token 送回即可從中斷處繼續\n• Claude Tag API（beta，Enterprise）：可管理 Claude Tag Bundle 的服務憑證與允許／封鎖網域，需 experimental-claude-tag-2026-10-21 beta header 與 write:claude_tag 權限的 Enterprise Admin API key\n• 用量與成本報表：2026-11-01（UTC）起的資料中 model、product、context_window 可能為 null，整合需接受此值；部分成本改為當月即顯示，11、12 月總額可能高於先前儲存的報表，請重新請求並取代",
+      links: [
+        { label: "API Release Notes", href: "https://platform.claude.com/docs/en/release-notes/overview", kind: "doc" },
+        { label: "Resumable Messages", href: "https://platform.claude.com/docs/en/build-with-claude/resumption", kind: "doc" }
+      ]
+    }
+  },
+  {
+    id: "claude-code-v2-1-356-2026-12-22",
+    date: "2026-12-22",
+    version: "v2.1.356",
+    category: "bug",
+    area: "performance",
+    product: "claude-code",
+    title: "Claude Code v2.1.355 / v2.1.356：錯誤修正與穩定性改善",
+    summary: "兩個連續小版本，僅列出錯誤修正與可靠性改善。",
+    body: {
+      kind: "bug",
+      description: "Claude Code v2.1.355 與 v2.1.356 於 2026-12-22 發布，官方 changelog 僅標示錯誤修正與可靠性改善，未列出細節。",
+      problem: "官方未提供細節",
+      rootCause: "官方未提供細節",
+      fix: "升級至 v2.1.356",
+      links: [
+        { label: "Claude Code Changelog", href: "https://code.claude.com/docs/en/changelog", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-opus-sonnet-5-6-2026-12-21",
     date: "2026-12-21",
     version: "Opus 5.6 / Sonnet 5.6",
