@@ -1,6 +1,26 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-code-v2-1-357-2026-12-23",
+    date: "2026-12-23",
+    version: "v2.1.357",
+    category: "bug",
+    area: "performance",
+    product: "claude-code",
+    title: "Claude Code v2.1.357：錯誤修正與穩定性改善",
+    summary: "官方 changelog 僅標示錯誤修正與可靠性改善。",
+    body: {
+      kind: "bug",
+      description: "Claude Code v2.1.357 於 2026-12-23 發布，官方 changelog 僅標示錯誤修正與可靠性改善，未列出細節。",
+      problem: "官方未提供細節",
+      rootCause: "官方未提供細節",
+      fix: "升級至 v2.1.357",
+      links: [
+        { label: "Claude Code Changelog", href: "https://code.claude.com/docs/en/changelog", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-platform-resumable-messages-claude-tag-api-2026-12-22",
     date: "2026-12-22",
     version: "Resumable Messages (beta)",
