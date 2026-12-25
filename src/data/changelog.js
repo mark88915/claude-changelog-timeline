@@ -1,6 +1,23 @@
 // Changelog data — richly populated with real Claude Code and Claude updates, ordered newest to oldest
 export const CHANGELOG = [
   {
+    id: "claude-code-v2-1-358-2026-12-24",
+    date: "2026-12-24",
+    version: "v2.1.358",
+    category: "enh",
+    area: "security",
+    product: "claude-code",
+    title: "Claude Code v2.1.358：Windows auto mode 改善 Git Bash rm 檢查",
+    summary: "Windows 上的 auto mode 現可檢查 Git Bash 中目標未明寫的 rm 指令。",
+    body: {
+      kind: "feature",
+      description: "Claude Code v2.1.358 於 2026-12-24 發布：Windows 上改善 auto mode，對 Git Bash 中目標未明寫出的 rm（例如 cd out && rm -rf *）會進行安全檢查，而不是直接詢問或拒絕。",
+      links: [
+        { label: "Claude Code Changelog", href: "https://code.claude.com/docs/en/changelog", kind: "doc" }
+      ]
+    }
+  },
+  {
     id: "claude-code-v2-1-357-2026-12-23",
     date: "2026-12-23",
     version: "v2.1.357",
